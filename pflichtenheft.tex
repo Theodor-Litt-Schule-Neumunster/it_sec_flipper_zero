@@ -1,0 +1,545 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.3cm, right=2.3cm]{geometry}
+\usepackage[ngerman]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\setlist[itemize]{label=\textbullet, leftmargin=1.6em, itemsep=0.55em, topsep=0.4em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.55em, topsep=0.4em}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1E3A5F}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{subtlebg}{HTML}{F4F7FA}
+\definecolor{bordergray}{HTML}{CBD5E1}
+\definecolor{textmuted}{HTML}{475569}
+\definecolor{pufferbg}{HTML}{FFFBEB}
+\definecolor{pufferborder}{HTML}{F59E0B}
+\definecolor{bar1}{HTML}{1E3A8A}
+\definecolor{bar2}{HTML}{6366F1}
+\definecolor{bar3}{HTML}{2563EB}
+\definecolor{bar4}{HTML}{0284C7}
+\definecolor{bar5}{HTML}{1D9A8C}
+\definecolor{bar6}{HTML}{1D7B75}
+\definecolor{plotbg}{HTML}{F8FAFC}
+\definecolor{gridgray}{HTML}{94A3B8}
+\definecolor{ganttink}{HTML}{0F172A}
+\definecolor{pufferfill}{HTML}{FCF3D6}
+\definecolor{pufferdark}{HTML}{B45309}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    pdftitle={Schulprojekt und Praxisleitfaden: IT Sec mit Flipper Zero},
+    pdfauthor={Andreas Schmalzel, Ronny Barthel, Pascal Juengling}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\small\textcolor{textmuted}{Schulprojekt: IT Sec mit Flipper Zero}}
+\fancyfoot[R]{\small\textcolor{textmuted}{Seite \thepage}}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \fancyfoot[L]{\small\textcolor{textmuted}{Schulprojekt: IT Sec mit Flipper Zero}}
+    \fancyfoot[R]{\small\textcolor{textmuted}{Seite \thepage}}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.85em}
+\linespread{1.22}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\sectionheading}[2]{%
+    \Needspace{7\baselineskip}%
+    \vspace{1.2em}
+    {\large\textbf{\textcolor{primary}{#1 \quad #2}}}\\[0.25em]
+    {\color{accent}\hrule height 1pt}
+    \vspace{0.6em}
+}
+
+\begin{document}
+
+% Titelblock
+\noindent
+\textcolor{accent}{\small\textbf{SCHULPROJEKT \& PRAXISLEITFADEN · IT-SICHERHEIT IN DER PRAXIS}}\\[0.25em]
+{\LARGE\textbf{\textcolor{primary}{IT Sec mit Flipper Zero}}}\\[0.35em]
+{\large\textcolor{textmuted}{Umsetzungskonzept, Aufgabenverteilung, Bewertungsmatrix und Unterrichts-Demonstrationen im Schulalltag}}
+
+\vspace{0.9em}
+\noindent
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} L{3.1cm} Y L{2.6cm} Y @{}}
+\toprule
+\textbf{Projektteam} & Andreas Schmalzel, Ronny Barthel, Pascal Jüngling & \textbf{Auftraggeber} & Herr J. Angres\\
+\textbf{Bezugsdokument} & Pflichtenheft „IT Sec mit Flipper Zero“ & \textbf{Zeitraum} & 16 November \rule[0.5ex]{0.5em}{1pt} 26 März 2027 \\
+\textbf{Arbeitsumgebung} & Overleaf, Nextcloud, GitHub, VS Code & \textbf{Zielgruppe} & Herr J. Angres\\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+% Abschnitt 01 (neu)
+\sectionheading{01}{Projektziel}
+
+Nach sechs Monaten (Oktober 2026 bis März 2027) soll das Team den Flipper Zero als sicheres, nachvollziehbares Lern- und Analysewerkzeug für den Unterricht erschlossen haben. Am Projektende liegen ein vollständig dokumentierter Praxisleitfaden, ein einsatzbereiter Demo-Tisch und eine bewertete Gegenüberstellung der fünf Funktionsbereiche (IR, RFID/NFC, Sub-GHz, BadUSB, Bluetooth) vor.
+
+\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\textwidth}{@{} L{4.3cm} Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Endergebnis}} & \textbf{\textcolor{primary}{Messbares Kriterium zum Projektende (Meilenstein M6)}} \\
+\midrule
+\endhead
+\textbf{Versuchsprotokolle} & Je Funktionsbereich ein ausgefülltes Protokoll in der festen Vorlage (fünf Protokolle, Ablage in Nextcloud). \\
+\midrule
+\textbf{Bewertungsmatrix} & Alle fünf Technologien sind nach den vier gewichteten Kriterien bewertet und mit einer Empfehlung für den Schulalltag versehen. \\
+\midrule
+\textbf{Demo-Tisch} & Vollständige Hardware-Checkliste, versionierte Skripte in GitHub und Backup-Videos für den Fall technischer Störungen. \\
+\midrule
+\textbf{Live-Vorführung} & Die Abschlusspräsentation und das dazugehörige Handout werden der Klasse vorgestellt. \\
+\midrule
+\textbf{Alltagsschutz} & Je Technologie mindestens eine konkrete, verständliche Schutzmaßnahme für Schülerinnen, Schüler und Lehrkräfte. \\
+\midrule
+\textbf{Abgabe} & Gesamtdokumentation und Präsentationsunterlagen werden fristgerecht an Herrn Angres übergeben. \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+% Abschnitt 02 (neu)
+\sectionheading{02}{Ausgangssituation \& Problemstellung}
+
+Der Flipper Zero ist ein kompaktes Multifunktionsgerät für Infrarot-, Funk-, NFC/RFID- und USB-Experimente. In der öffentlichen Wahrnehmung schwankt er zwischen „Hacker-Spielzeug“ und Sicherheitsrisiko. Belastbares Wissen darüber, was das Gerät tatsächlich kann und wo seine Grenzen liegen, fehlt im Schulumfeld häufig. Gleichzeitig begegnen Schülerinnen, Schülern und Lehrkräften täglich genau die Technologien, die der Flipper untersucht: Zugangskarten, USB-Sticks, Funk- und Bluetooth-Geräte sowie Infrarot-Fernbedienungen.
+
+Das Projekt ersetzt dabei keinen produktiven Schulprozess. Der Flipper Zero dient als didaktisches Analysewerkzeug, mit dem sich Sicherheitsfragen anschaulich und unter kontrollierten Bedingungen untersuchen lassen.
+
+\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\textwidth}{@{} Y Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Problem bzw. Verbesserungspotenzial im Schulalltag}} & \textbf{\textcolor{primary}{Beitrag des Projekts}} \\
+\midrule
+\endhead
+Unklare Einschätzung des Geräts: Es wird entweder pauschal verboten oder verharmlost. & Faktenbasierte Dokumentation, was der Flipper kann, was nicht und unter welchen Bedingungen (siehe Kapitel 05). \\
+\midrule
+Geringes Bewusstsein für Alltagsrisiken wie unbekannte USB-Sticks, ungeschützte Ausweise oder dauerhaft sichtbares Bluetooth. & Live-Demonstrationen an eigenen Testobjekten mit direkt anschließender Schutzmaßnahme. \\
+\midrule
+IT-Sicherheit wird im Unterricht oft nur theoretisch vermittelt. & Anschauliche Praxis am Demo-Tisch, gut lesbar über Beamer übertragen. \\
+\midrule
+Der IT-Administration fehlt eine belastbare Entscheidungsgrundlage zum Umgang mit dem Gerät. & Vergleichende Bewertungsmatrix und klare Freigabe- und Sicherheitsregeln. \\
+\midrule
+Wiederverwendbarer Nebennutzen: Eigene IR-Fernbedienungssignale (z.\,B. von Monitor oder Beamer) lassen sich speichern und als Ersatz senden. & Wird im Rahmen der IR-Untersuchung mitgeprüft und im Versuchsprotokoll festgehalten. \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+% Abschnitt 03 (neu)
+\sectionheading{03}{Zielsetzung \& konkrete Anwendungen}
+
+Das Hauptziel ist ein praxistauglicher Leitfaden, der zeigt, wie sich der Flipper Zero sicher im Unterricht einsetzen lässt und welche Erkenntnisse daraus für die IT-Sicherheit im Schulalltag folgen. Dafür entwickelt und dokumentiert das Team folgende Anwendungen:
+
+\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\textwidth}{@{} L{2.7cm} Y Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Anwendung}} & \textbf{\textcolor{primary}{Praktische Lösung}} & \textbf{\textcolor{primary}{Nutzen für die Schule}} \\
+\midrule
+\endhead
+\textbf{IR-Signalkopie} & Eine eigene IR-Fernbedienung wird aufgezeichnet, gespeichert und gezielt wieder gesendet. & Einstieg in die Vorführung, außerdem Ersatz-Fernbedienung für Beamer oder Monitor. \\
+\midrule
+\textbf{RFID/NFC-Auslesedemo} & Eigene Test-Tags und leere NFC-Karten werden ausgelesen, sichtbare Grunddaten (z.\,B. UID) werden erklärt. & Zeigt, wo kontaktlose Identifikation angreifbar ist und wo Verschlüsselung schützt. \\
+\midrule
+\textbf{BadUSB-Demo} & Ein harmloses, kommentiertes DuckyScript öffnet auf einem isolierten Test-Laptop einen Texteditor mit Sicherheitshinweis. & Macht verständlich, warum fremde USB-Geräte als Tastatur vertraut werden. \\
+\midrule
+\textbf{Bluetooth-Demo} & Sichtbarkeit, Gerätenamen und Kopplungsanfragen eigener Testgeräte werden im Nahbereich gezeigt. & Sensibilisiert für Datenschutz und das Deaktivieren nicht benötigter Funkschnittstellen. \\
+\midrule
+\textbf{Sub-GHz-Erläuterung} & ISM-Bänder, Modulation und Rolling Codes werden erklärt, praktisch nur nach Freigabe an einem eigenen Testobjekt. & Vermittelt Grundlagen der Funkübertragung und den rechtlichen Rahmen. \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.6em}
+\noindent
+\textbf{Ausdrücklich nicht Ziel des Projekts:} der Zugriff auf fremde Systeme, Ausweise oder Funkgeräte sowie die Entwicklung von Angriffswerkzeugen oder eigener Firmware.
+
+% Abschnitt 04 (neu)
+\sectionheading{04}{Anforderungsanalyse: Anforderungen der Schule}
+
+Aus Sicht der schulischen IT-Administration muss das Projekt vor allem eines sicherstellen: Der Schulbetrieb und die schulische Infrastruktur dürfen zu keinem Zeitpunkt beeinträchtigt werden. Daraus ergeben sich folgende Anforderungen und ihre Umsetzung im Projekt:
+
+\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\textwidth}{@{} L{4.3cm} Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Anforderung der Schule}} & \textbf{\textcolor{primary}{Umsetzung im Projekt}} \\
+\midrule
+\endhead
+\textbf{Kein Risiko für den Schulbetrieb} & Alle Tests laufen in einer isolierten Umgebung mit eigenem, vom Schulnetz getrenntem Test-Laptop. Schul-PCs, Schul-WLAN und produktive Anlagen werden nicht verwendet. \\
+\midrule
+\textbf{Rechtssicherheit und Datenschutz} & Es werden ausschließlich eigene oder ausdrücklich freigegebene Testobjekte genutzt. Fremde Ausweise und Geräte bleiben tabu, Protokolle enthalten nur synthetische Daten. Für Funk gelten TKG und die Vorgaben der BNetzA. \\
+\midrule
+\textbf{Vorherige Freigabe} & Vor jeder Funk- oder USB-Demonstration im Klassenraum erfolgt eine Vorab-Freigabe durch Herrn Angres; die Freigaben werden in Nextcloud abgelegt. \\
+\midrule
+\textbf{Geringer Aufwand für die IT-Administration} & Der Demo-Tisch ist autark aufgebaut (eigener Laptop, eigene Testobjekte, Backup-Videos) und benötigt keinen Zugriff auf Schulinfrastruktur. \\
+\midrule
+\textbf{Nachvollziehbarkeit} & Beamer-Übertragung, eine strukturierte Präsentation der Projektergebnisse und eine Dokumentation der entwickelten Anwendungsmöglichkeiten. \\
+\midrule
+\textbf{Konkrete Handlungsempfehlungen} & Zu jeder Technologie wird eine alltagstaugliche Schutzmaßnahme abgeleitet und in der Bewertungsmatrix festgehalten. \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.6em}
+\noindent
+Die Anforderungen werden zu Projektbeginn im Rahmen der Freigabeklärung mit Herrn Angres bestätigt und bei Bedarf ergänzt.
+
+% Abschnitt 05 (neu)
+\sectionheading{05}{Technische Machbarkeit \& Grenzen des Flippers}
+
+Der Flipper Zero ist ein vielseitiges, aber kein allmächtiges Gerät. Die folgende Übersicht trennt, was für das Projekt technisch möglich ist und wo die Grenzen liegen. Alle Versuche erfolgen mit geprüfter Standard-Firmware.
+
+\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\textwidth}{@{} L{2.5cm} Y Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Technologie}} & \textbf{\textcolor{primary}{Technisch möglich}} & \textbf{\textcolor{primary}{Grenzen / nicht möglich}} \\
+\midrule
+\endhead
+\textbf{Infrarot (IR)} & Aufzeichnen, Speichern und Senden von Fernbedienungssignalen; Nutzung bekannter Fernbedienungs-Codes. & Sichtverbindung und Reichweite von wenigen Metern nötig; reiner Fernbedienungskanal ohne Datenübertragung und ohne Rückmeldung. \\
+\midrule
+\textbf{RFID / NFC} & Auslesen und Emulieren einfacher Tags (z.\,B. 125\,kHz-Tags, UID von 13,56\,MHz-Karten); Anzeige der Grunddaten. & Karten mit moderner Kryptografie (z.\,B. MIFARE DESFire) lassen sich nicht kopieren; sichtbar sind nur Grunddaten wie die UID. \\
+\midrule
+\textbf{BadUSB} & Emulation einer USB-Tastatur (HID) und Ausführen vorbereiteter DuckyScripts. & Keine Rückmeldung vom Zielsystem; Erfolg hängt von Tastaturlayout (DE), Betriebssystem und Timing ab; gesperrte Rechner oder Geräterichtlinien blockieren den Versuch. \\
+\midrule
+\textbf{Bluetooth} & Bluetooth Low Energy (BLE), z.\,B. Kopplung und Betrieb als Steuergerät. & Kein Bluetooth Classic (z.\,B. Kopfhörer-Audio); Scan-Funktionen der Standard-Firmware sind begrenzt, die Sichtbarkeitsanalyse wird daher ergänzend mit einer Smartphone-App durchgeführt. \\
+\midrule
+\textbf{Sub-GHz} & Empfang, Aufzeichnung und Senden einfacher Funksignale im Bereich von ca. 300–928\,MHz (regional beschränkt). & Rolling-Code-Systeme lassen sich nicht einfach wiederholen; Reichweite durch kleine Antenne begrenzt; Senden nur in zulässigen Frequenzbereichen und nach Freigabe. \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.6em}
+\noindent
+\textbf{Allgemeine Grenzen:}
+\begin{itemize}
+    \item Der Flipper Zero ersetzt keinen professionellen Penetrationstest und kein Sicherheitsaudit der Schul-IT.
+    \item WLAN ist ohne Zusatzmodul nicht verfügbar und nicht Teil des Projekts.
+    \item Eigene Firmware oder Custom-Firmware kommen nicht zum Einsatz, um den Rahmen eines unbedenklichen Schulprojekts einzuhalten.
+\end{itemize}
+
+\clearpage
+
+% Abschnitt 06 (vorher 01)
+\sectionheading{06}{Organisatorische Verankerung \& Arbeitsstruktur im Schulalltag}
+
+Damit das Projekt neben dem regulären Unterrichtsalltag ohne Zeitdruck und ohne organisatorische Reibungsverluste umgesetzt werden kann, wird die Arbeit in kurze, planbare Einheiten aufgeteilt. Gleichzeitig sorgt ein klarer Sicherheits- und Dokumentationsrahmen dafür, dass sämtliche Untersuchungen transparent, nachvollziehbar und regelkonform ablaufen.
+
+\begin{itemize}
+    \item \textbf{Kurze Abstimmungen in Pausen und Randstunden:} Anstelle langer Gruppentreffen nutzt das Team feste 5- bis 10-minütige Stand-up-Check-ins vor oder nach dem Unterricht. Dabei werden offene Fragen geklärt, Arbeitspakete abgeglichen und die nächsten Schritte für die kommenden Tage festgehalten.
+    \item \textbf{Zentrale Dateiablage und Versionskontrolle:} Sämtliche Texte, Messprotokolle, Fotos und Auswertungen werden in einer einheitlichen Ordnerstruktur in Nextcloud gesammelt. BadUSB-Skripte, IR-/NFC-Beispieldateien und Konfigurationshinweise werden parallel über GitHub verwaltet und versioniert.
+    \item \textbf{Schließen der offenen Platzhalter im Pflichtenheft:} Zu Projektbeginn werden alle noch offenen Angaben im Pflichtenheft verbindlich ergänzt: die konkrete Hardware-Ausstattung (Flipper Zero, isolierter Test-Laptop, NFC-Tags, IR-Quelle), Software-Stände, Zuständigkeiten, das einheitliche Bewertungsraster sowie der detaillierte Zeitplan.
+    \item \textbf{Standardisierte Versuchsprotokolle:} Jede Untersuchung der fünf Technologien wird anhand einer festen Vorlage dokumentiert (Zielsetzung, Testaufbau, Beobachtung, Sicherheitsbewertung, Schutzmaßnahme im Alltag), damit die Ergebnisse später nahtlos in die Abschlussdokumentation einfließen können.
+    \vspace{3.0em}
+    \item \textbf{Klare Sicherheits- und Freigaberegeln:} Alle praktischen Tests finden ausschließlich in einer isolierten Umgebung an eigenen oder ausdrücklich freigegebenen Testobjekten statt. Produktive schulische Anlagen, fremde Ausweise oder unbeteiligte Endgeräte werden zu keinem Zeitpunkt ausgelesen oder beeinflusst. Vor Funk- oder USB-Demonstrationen im Klassenraum erfolgt stets eine kurze Vorab-Freigabe durch Herrn Angres.
+\end{itemize}
+
+\vspace{2.0em}
+\noindent
+{\textbf{\textcolor{primary}{Verbindliche Ablage- \& Dokumentationsstruktur (Nextcloud \& GitHub)}}}\\[0.4em]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{} L{2.4cm} L{4.2cm} Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Plattform}} & \textbf{\textcolor{primary}{Verzeichnis / Bereich}} & \textbf{\textcolor{primary}{Gespeicherte Inhalte}} \\
+\midrule
+Nextcloud & \texttt{01\_Pflichtenheft} & Pflichtenheft, Umsetzungskonzept, Freigabeprotokolle mit Herrn Angres sowie Kurznotizen der Stand-up-Check-ins.\\
+\midrule
+Nextcloud & \texttt{02\_Versuchsprotokolle} & Ausgefüllte Versuchsprotokolle für IR, Sub-GHz, BadUSB, RFID/NFC und Bluetooth inklusive Screenshots und Fotos vom Demo-Aufbau. \\
+\midrule
+Nextcloud & \texttt{03\_Dokumentation \& 04\_Praesentation} & Gesamtdokumentation (Word/ODT/PDF), Bewertungsmatrix, Gantt-Zeitplan und Abschlussfolien inklusive Handout für den Kurs. \\
+\midrule
+GitHub & \texttt{/scripts, /captures, /docs} & Kommentierte harmlose DuckyScripts, synthetische Test-Dumps, qFlipper-Backup-Aufnahmen und Setup-Anleitungen. \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\clearpage
+
+% Abschnitt 07
+\sectionheading{07}{Aufgabenbereiche \& Arbeitspakete im Team}
+
+Um Überschneidungen zu vermeiden und eine parallele Bearbeitung im Schulalltag zu ermöglichen, werden die anfallenden Aufgaben in klar abgegrenzte technische und organisatorische Arbeitspakete unterteilt. Es gibt dabei keine feste Zuordnung von Personen zu Arbeitspaketen: Das Team bearbeitet alle Pakete gemeinschaftlich und verteilt sie flexibel nach Verfügbarkeit und aktuellem Projektstand. Die Ergebnisse werden anschließend zusammengeführt und im Team abgestimmt.
+
+\vspace{0.5em}
+\noindent
+\renewcommand{\arraystretch}{1.6}
+\newcommand{\rowsep}{\\[0.3em] \midrule \addlinespace[0.5em]}
+\begin{xltabular}{\textwidth}{@{} L{3.3cm} Y Y L{1.9cm} @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Arbeitspaket}} & \textbf{\textcolor{primary}{Aufgaben \& Versuche}} & \textbf{\textcolor{primary}{Lieferergebnis}} & \textbf{\textcolor{primary}{Meilenstein}} \\
+\midrule
+\addlinespace[0.5em]
+\endhead
+\textbf{Pflichtenheft \& Freigaben} & Finalisierung und Abstimmung des Pflichtenhefts, Klärung der notwendigen Freigaben und der Testgeräte mit Herrn Angres, Einrichtung der Nextcloud-Ordnerstruktur. & Abgestimmtes Pflichtenheft und dokumentierte Freigaben in Nextcloud. & M1 \rowsep
+\textbf{Demo-Hardware \& Entwicklungsumgebung} & Einrichtung und Absicherung der Demo-Hardware und des isolierten Test-Laptops, Pflege der Skripte und Projektdateien in GitHub und Visual Studio Code. & Funktionsfähiger, abgesicherter Demo-Aufbau und gepflegtes GitHub-Repository. & M2 / M4 \rowsep
+\textbf{Funk- und Signalübertragung (IR \& Sub-GHz)} & Untersuchung der physikalischen und technischen Grundlagen, Analyse von Reichweite, Modulation und Störanfälligkeit sowie rechtlicher und praktischer Einsatzgrenzen im Schulumfeld. & Ausgefüllte Versuchsprotokolle zu IR und Sub-GHz. & M3 \rowsep
+\textbf{USB- und Schnittstellensicherheit (BadUSB)} & Entwicklung und Prüfung harmloser, nachvollziehbarer BadUSB-Demonstrationen auf einem isolierten Test-Laptop zur Veranschaulichung von HID-Vertrauensrisiken und Gegenmaßnahmen. & Kommentiertes Skript im Ordner \texttt{/scripts} und Versuchsprotokoll zu BadUSB. & M3 \rowsep
+\textbf{Identifikation \& Nahbereichsfunk (RFID/NFC \& Bluetooth)} & Untersuchung kontaktloser Identifikationsverfahren, Zugangskontrollen, Kopplungsmechanismen sowie typischer Sicherheits- und Datenschutzaspekte anhand freigegebener Testgeräte. & Ausgefüllte Versuchsprotokolle zu RFID/NFC und Bluetooth. & M3 \rowsep
+\textbf{Bewertung \& Auswertung} & Erstellung einer einheitlichen Bewertungsmatrix für alle fünf Bereiche, vergleichende Punkteauswertung, Pflege von Zeitplan und Gantt-Diagramm, regelmäßige Überprüfung der Meilensteine. & Vollständig ausgefüllte Bewertungsmatrix mit Empfehlungen für den Schulalltag. & M5 \rowsep
+\textbf{Dokumentation \& Abgabe} & Redaktionelle Zusammenführung aller Versuchsprotokolle, Auswertungen und des Code-Anhangs; gegenseitiger Review-Check. & Vollständige Projektdokumentation, fristgerecht an Herrn Angres übergeben. & M6 \rowsep
+\textbf{Präsentation \& Live-Vorführung} & Konzeption und Gestaltung der Folien und des Handouts, Abstimmung des Präsentationsablaufs, Vorbereitung und Durchführung der Live-Demonstrationen am Demo-Tisch. & Fertige Präsentation, Handout und funktionsfähige Live-Demonstrationen. & M6 \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+\clearpage
+
+% Abschnitte 08 & 09 gemeinsam auf derselben Seite (vorher 03 & 04)
+\sectionheading{08}{Bewertungsraster und Auswertungsmethodik}
+
+Damit die Ergebnisse aus allen fünf Funktionsbereichen objektiv vergleichbar bleiben und Kapitel 3.2 des Pflichtenhefts fundiert ausgefüllt werden kann, wird jede Technologie auf einer Skala von 1 (gering) bis 5 Punkten (sehr hoch) anhand von vier gewichteten Kriterien bewertet:
+
+\vspace{0.4em}
+\noindent
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} L{4.5cm} c Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Bewertungskriterium}} & \textbf{\textcolor{primary}{Gewichtung}} & \textbf{\textcolor{primary}{Prüffragen \& Maßstab für die Auswertung (1–5 Punkte)}} \\
+\midrule
+1. Technisches Verständnis \& Anschaulichkeit & 30\,\% & Lässt sich die zugrunde liegende Funktionsweise für Mitschülerinnen und Mitschüler ohne tiefes Vorwissen klar erklären und über Beamer / Flipper-Display visuell nachvollziehen? \\
+\midrule
+2. Reproduzierbarkeit im Unterricht & 25\,\% & Funktioniert die Demonstration auf einem Demo-Tisch zuverlässig, innerhalb von 2–3 Minuten und unabhängig von wechselnden Raum- oder Störbedingungen? \\
+\midrule
+3. Sicherheits- und Rechtskonformität & 25\,\% & Kann der Versuch vollständig ohne Eingriff in schulische Infrastruktur, fremde Ausweise oder unbeteiligte Funk-/Endgeräte durchgeführt werden (K.o.-Kriterium)? \\
+\midrule
+4. Praktischer Lernnutzen für den Alltag & 20\,\% & Lassen sich aus der Demonstration konkrete, alltagsnahe Schutzmaßnahmen ableiten (z.\,B. Umgang mit fremden USB-Sticks, RFID-Schutzhüllen oder Bluetooth-Sichtbarkeit)? \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\sectionheading{09}{Konkrete Demonstrationen \& Hardware-Setup für den Unterricht}
+
+Für den praktischen Einsatz im Unterricht wird ein übersichtlicher Demo-Tisch eingerichtet. Über einen Beamer oder eine Dokumentenkamera (bzw. die Desktop-App \texttt{qFlipper} auf dem isolierten Test-Laptop) werden sowohl die Bildschirmausgabe als auch das Display des Flipper Zero für den gesamten Kurs gut lesbar übertragen.
+
+\vspace{0.4em}
+\noindent
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} L{2.7cm} Y Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Technologie}} & \textbf{\textcolor{primary}{Konkreter Versuchsaufbau \& Testobjekte}} & \textbf{\textcolor{primary}{Lernziel, Alltagsschutz \& Sicherheitsrahmen}} \\
+\midrule
+\textbf{Infrarot (IR)} & Eine eigene IR-Fernbedienung (z.\,B. von einem Monitor oder einer LED-Leiste) wird ausgelesen, das Signal gespeichert und anschließend gezielt wieder abgesendet. & Idealer Einstieg in die Vorführung: Da IR-Signale gerichtet und optisch begrenzt sind, besteht keinerlei Risiko für schulische Funk- oder WLAN-Netze. \\
+\midrule
+\textbf{RFID / NFC} & Eigene Test-Tags (125\,kHz / 13,56\,MHz) und leere NFC-Karten werden ausgelesen. Anhand der Anzeige wird erklärt, welche UID/Grunddaten sichtbar sind und wo Kryptografie greift. & Macht kontaktlose Identifikation im Alltag verständlich und zeigt den Nutzen von Schutzhüllen sowie Verschlüsselung. Fremde Schüler- oder Zugangsausweise sind ausgeschlossen. \\
+\midrule
+\textbf{BadUSB} & Ein harmloses DuckyScript läuft auf einem eigenen, offline betriebenen Test-Laptop ab (Öffnen des Texteditors mit einem gut lesbaren Sicherheitshinweis). & Veranschaulicht eindrucksvoll, warum Betriebssysteme einem USB-Gerät automatisch wie einer Tastatur vertrauen (HID-Prinzip). Schul-PCs werden grundsätzlich nicht verwendet. \\
+\midrule
+\textbf{Bluetooth} & Anhand eigener, freigegebener Testgeräte (Smartphone / Kopfhörer) werden Sichtbarkeit, Gerätenamen und Kopplungsanfragen im Nahbereich demonstriert. & Sensibilisiert den Kurs für Datenschutz und Gerätesicherheit im Nahbereich (Bluetooth bei Nichtgebrauch deaktivieren). Unbeteiligte Geräte im Raum bleiben unberührt. \\
+\midrule
+\textbf{Sub-GHz-Funk} & ISM-Frequenzbänder (433/868\,MHz), Signalmodulation und Rolling Codes werden theoretisch erläutert und nur nach ausdrücklicher Freigabe an einem eigenen Testobjekt kurz gezeigt. & Vermittelt Grundlagen drahtloser Funkübertragung sowie rechtliche Rahmenbedingungen (TKG/BNetzA) und zeigt, warum Funk im Schulbetrieb besonders sensibel ist. \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.6em}
+\noindent
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{\textcolor{primary}{Benötigte Ausstattung am Demo-Tisch (Hardware-Checkliste):}} (1) Flipper Zero (\textit{Hardware-/Firmware-Version: V1.5.1}) mit geprüfter Standard-Firmware \& geladenem Akku · (2) Eigener, vom Schulnetz getrennter Test-Laptop mit \texttt{qFlipper} \& USB-Datenkabel · (3) Eigene IR-Fernbedienung \& Empfänger-LED · (4) Eigene 125-kHz- \& NFC-Testkarten · (5) Eigenes Bluetooth-Testgerät · (6) Beamer-Adapter (HDMI) \& Backup-Stick.
+}}
+
+\clearpage
+
+% Abschnitt 10 (neu)
+\sectionheading{10}{Prototypenentwicklung: konkrete Umsetzungen}
+
+Unter einem Prototyp versteht das Team eine lauffähige, getestete und dokumentierte Demonstration, kein fertiges Produkt. Programmiert wird dabei ausschließlich das harmlose BadUSB-Skript. Bei IR, RFID/NFC, Sub-GHz und Bluetooth werden vorhandene Funktionen des Flipper Zero konfiguriert, aufgezeichnet und dokumentiert; eine eigene Firmware wird nicht entwickelt.
+
+Jeder Prototyp durchläuft denselben Entwicklungsablauf:
+
+\begin{enumerate}
+    \item \textbf{Entwurf:} Festlegen von Testobjekt, Ablauf und erwartetem Ergebnis im Versuchsprotokoll.
+    \item \textbf{Umsetzung:} Aufbau am isolierten Test-Laptop mit eigenen Testobjekten; Skripte und Dateien werden in GitHub versioniert.
+    \item \textbf{Test:} Funktions- und Wiederholungstests nach dem Testkonzept (Kapitel 11).
+    \item \textbf{Freigabe und Sicherung:} Freigabe durch Herrn Angres, Aufnahme eines Backup-Videos und Ablage der Ergebnisse in Nextcloud.
+\end{enumerate}
+
+\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\textwidth}{@{} L{3.3cm} Y L{2.9cm} L{2.3cm} @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Prototyp}} & \textbf{\textcolor{primary}{Umsetzung \& Ergebnisdatei}} & \textbf{\textcolor{primary}{Verantwortlich}} & \textbf{\textcolor{primary}{Meilenstein}} \\
+\midrule
+\endhead
+\textbf{P1: IR-Signalkopie} & Eigene IR-Fernbedienung wird aufgezeichnet, als Signaldatei gespeichert und gesendet; Reaktion des Empfangsgeräts wird dokumentiert. & Andreas & M3 / M4 \\
+\midrule
+\textbf{P2: RFID/NFC-Demo} & Eigene Test-Tags und leere Karten werden ausgelesen; sichtbare Grunddaten werden festgehalten, Dumps nur synthetisch. & Ronny & M3 / M4 \\
+\midrule
+\textbf{P3: BadUSB-Demo} & Harmloses, kommentiertes DuckyScript (Texteditor mit Sicherheitshinweis) auf einem isolierten Offline-Laptop; Ablage im Ordner \texttt{/scripts}. & Pascal & M3 / M4 \\
+\midrule
+\textbf{P4: Bluetooth-Demo} & Eigene Testgeräte: Sichtbarkeit, Gerätename und Kopplungsanfrage werden gezeigt und im Protokoll belegt. & Ronny & M3 / M4 \\
+\midrule
+\textbf{P5: Sub-GHz-Erläuterung} & Anschauliche Erklärung von ISM-Bändern und Rolling Codes; praktische Kurzdemo nur nach ausdrücklicher Freigabe an einem eigenen Testobjekt. & Andreas & M3 / M4 \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+% Abschnitt 11 (neu)
+\sectionheading{11}{Testkonzept: Funktionstests und Zuverlässigkeit}
+
+Damit alle Demonstrationen im Unterricht zuverlässig funktionieren, wird jeder Prototyp in mehreren Stufen geprüft. Die Ergebnisse werden im jeweiligen Versuchsprotokoll festgehalten.
+
+\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\textwidth}{@{} L{3.3cm} Y Y L{1.9cm} @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Testart}} & \textbf{\textcolor{primary}{Durchführung}} & \textbf{\textcolor{primary}{Erfolgskriterium}} & \textbf{\textcolor{primary}{Zeitpunkt}} \\
+\midrule
+\endhead
+\textbf{Funktionstest} & Der Prototyp wird gemäß Versuchsprotokoll am Demo-Tisch einmal vollständig durchgeführt. & Ablauf und Ergebnis entsprechen der Beschreibung (Soll-Ist-Vergleich). & M3 \\
+\midrule
+\textbf{Wiederholungstest} & Jede Demonstration wird fünfmal hintereinander durchgeführt, möglichst an verschiedenen Tagen. & Jeder Durchlauf gelingt innerhalb von 2–3 Minuten; Abweichungen werden mit Ursache protokolliert. & M3 / M4 \\
+\midrule
+\textbf{Sicherheits- und Freigabecheck} & Checkliste vor jedem Test: nur eigene Testobjekte, Test-Laptop offline, Freigabe liegt vor. & Alle Punkte sind abgehakt (K.o.-Kriterium). & vor jedem Test \\
+\midrule
+\textbf{Fallback-Test} & Backup-Videos, HDMI-Adapter und Backup-Stick werden auf Funktion geprüft. & Videos lassen sich über den Beamer abspielen. & M4 \\
+\midrule
+\textbf{Probe} & Vollständiger Ablauf der Abschlusspräsentation im Klassenraum inklusive Probe und Überprüfung der technischen Abläufe. & Der geplante Präsentationsablauf wird eingehalten, alle Live-Demonstrationen werden vollständig und verständlich durchgeführt & M6 \\
+\bottomrule
+\end{xltabular}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.6em}
+\noindent
+\textbf{Inhalt eines Testprotokolls:}
+\begin{itemize}
+    \item Testfall-ID, Datum und durchführende Person
+    \item Versuchsaufbau und verwendete Testobjekte
+    \item Soll-Ergebnis, Ist-Ergebnis und Bewertung (bestanden / nicht bestanden)
+    \item Bei Fehlern: Ursache, Gegenmaßnahme und Ergebnis des erneuten Tests
+\end{itemize}
+
+Besteht eine Demonstration die Tests nicht zuverlässig, wird sie nachgebessert oder als technische Grenze dokumentiert. Auch ein solches Ergebnis fließt in die Bewertung ein und ist für den Leitfaden ausdrücklich erwünscht.
+
+\clearpage
+
+% Abschnitt 14 (vorher 06)
+\sectionheading{14}{Zeitachse und Meilensteinplan (10.2026 – 03.2027)}
+
+Der gesamte Projektzeitraum erstreckt sich über sechs Monate von Oktober 2026 bis März 2027 und greift die sechs Arbeitsphasen aus dem Pflichtenheft auf. Durch die gleichmäßige Verteilung über das Schulhalbjahr lassen sich technische Tests, Dokumentation und Proben entspannt in den regulären Unterrichtsalltag integrieren.
+
+\vspace{0.5em}
+\noindent
+\pgfmathsetlengthmacro{\ganttx}{(\textwidth-5.3cm)/6}
+\begin{tikzpicture}[x=\ganttx, y=0.68cm, font=\footnotesize]
+    % Titel
+    \node[anchor=west, font=\small, text=ganttink] at (0, 7.35) {Projektzeitplan \& Meilensteine (10/2026 -- 03/2027)};
+
+    % Diagrammfläche
+    \fill[plotbg] (0, 0) rectangle (6, 6.6);
+
+    % Pufferzone Dez 2026 und Jan 2027
+    \fill[pufferfill] (2, 0) rectangle (4, 6.6);
+    \node[draw=pufferborder, fill=pufferbg, rounded corners=2pt, inner sep=2.5pt, font=\scriptsize, text=pufferdark] at (3, 6.0) {Ferien- \& Klausurenpuffer};
+
+    % Gestrichelte Monatslinien
+    \foreach \m in {1,2,3,4,5} {
+        \draw[dashed, gridgray!70] (\m, 0) -- (\m, 6.6);
+    }
+
+    % Achsen mit Ticks
+    \draw[bordergray, thick] (0, 0) -- (6, 0);
+    \draw[bordergray, thick] (0, 0) -- (0, 6.6);
+    \foreach \m in {0,...,6} {
+        \draw[ganttink] (\m, 0) -- (\m, -0.12);
+    }
+
+    % Monatsbeschriftung
+    \foreach \m/\lbl in {0/{Okt 2026\\(10/26)}, 1/{Nov 2026\\(11/26)}, 2/{Dez 2026\\(12/26)}, 3/{Jan 2027\\(01/27)}, 4/{Feb 2027\\(02/27)}, 5/{Mär 2027\\(03/27)}} {
+        \node[below, font=\scriptsize, align=center, text=ganttink] at (\m + 0.5, -0.1) {\lbl};
+    }
+
+    % Zeilenbeschriftung links mit Ticks
+    \foreach \y/\lbl in {5.5/{1. Planung \& Kick-off (M1)}, 4.5/{2. Vorbereitung \& Setup (M2)}, 3.5/{3. Untersuchung der 5 Bereiche (M3)}, 2.5/{4. Technischer Demo-Aufbau (M4)}, 1.5/{5. Auswertung \& Bewertung (M5)}, 0.5/{6. Fertigstellung \& Abgabe (M6)}} {
+        \draw[ganttink] (0, \y) -- (-0.05, \y);
+        \node[left, font=\scriptsize, text=ganttink, inner xsep=2pt] at (-0.04, \y) {\lbl};
+    }
+
+    % Balken (oben nach unten: Phase 1 bis Phase 6)
+    \fill[bar1] (0, 5.25) rectangle (1, 5.75);
+    \node[white, font=\scriptsize] at (0.40, 5.5) {Kick-off};
+    \node[fill=orange, draw=pufferdark, diamond, inner sep=1.6pt] at (0.90, 5.5) {};
+
+    \fill[bar2] (1, 4.25) rectangle (3, 4.75);
+    \node[white, font=\scriptsize] at (1.95, 4.5) {Hardware, Testobjekte};
+    \node[fill=orange, draw=pufferdark, diamond, inner sep=1.6pt] at (2.90, 4.5) {};
+
+    \fill[bar3] (1, 3.25) rectangle (4, 3.75);
+    \node[white, font=\scriptsize] at (2.45, 3.5) {5 Funktionsbereiche};
+    \node[fill=orange, draw=pufferdark, diamond, inner sep=1.6pt] at (3.90, 3.5) {};
+
+    \fill[bar4] (2, 2.25) rectangle (5, 2.75);
+    \node[white, font=\scriptsize] at (3.55, 2.5) {Demo-Tisch, Skripte};
+    \node[fill=orange, draw=pufferdark, diamond, inner sep=1.6pt] at (4.90, 2.5) {};
+
+    \fill[bar5] (4, 1.25) rectangle (6, 1.75);
+    \node[white, font=\scriptsize] at (4.93, 1.5) {Bewertung, Präsentation};
+    \node[fill=orange, draw=pufferdark, diamond, inner sep=1.6pt] at (5.90, 1.5) {};
+
+    \fill[bar6] (4, 0.25) rectangle (6, 0.75);
+    \node[white, font=\scriptsize] at (4.93, 0.5) {Review, Generalprobe};
+    \node[fill=orange, draw=pufferdark, diamond, inner sep=1.6pt] at (5.90, 0.5) {};
+
+    % Legende (unten links, im freien Bereich)
+    \fill[white, fill opacity=0.92, draw=bordergray, rounded corners=2pt] (0.06, 0.12) rectangle (2.5, 1.72);
+    \fill[bar3] (0.14, 1.34) rectangle (0.34, 1.50);
+    \node[anchor=west, font=\scriptsize, text=ganttink] at (0.42, 1.42) {Bearbeitungszeitraum};
+    \node[fill=orange, draw=pufferdark, diamond, inner sep=1.4pt] at (0.24, 0.92) {};
+    \node[anchor=west, font=\scriptsize, text=ganttink] at (0.42, 0.92) {Meilenstein (M1--M6)};
+    \fill[pufferbg, draw=pufferborder] (0.14, 0.34) rectangle (0.34, 0.50);
+    \node[anchor=west, font=\scriptsize, text=ganttink] at (0.42, 0.42) {Puffer (Ferien / Klausuren)};
+\end{tikzpicture}
+
+\vspace{0.8em}
+\noindent
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} L{2.5cm} L{4.1cm} Y @{}}
+\toprule
+\rowcolor{subtlebg}
+\textbf{\textcolor{primary}{Zeitraum}} & \textbf{\textcolor{primary}{Phase \& Meilenstein}} & \textbf{\textcolor{primary}{Konkrete Arbeitspakete \& Ergebnisse im Schulalltag}} \\
+\midrule
+\textbf{Oktober 2026} & \textbf{Phase 1: Planung}\newline{\small\textcolor{accent}{M1: Pflichtenheft finalisiert}} & Verbindliche Festlegung der Rollen (Andreas, Ronny, Pascal), Ausfüllen aller Platzhalter im Pflichtenheft, Einrichtung von Nextcloud und GitHub sowie Auftaktgespräch und Freigabeklärung mit Herrn Angres. \\
+\midrule
+\textbf{November 2026} & \textbf{Phase 2: Vorbereitung}\newline{\small\textcolor{accent}{M2: Testumgebung bereit}} & Erfassung der genauen Flipper-Zero-Version (Hardware/Firmware) sowie Prüfung von Firmware und Zubehör, Zusammenstellung eigener Testobjekte (IR-Fernbedienung, leere NFC-Tags, isolierter Test-Laptop, Bluetooth-Geräte) sowie Start der ersten Grundlagenuntersuchungen. \\
+\midrule
+\textbf{Dezember 2026} & \textbf{Phase 3: Untersuchung}\newline{\small\textcolor{accent}{M3: Zwischenstand \& Check}} & Systematische Analyse von IR, RFID/NFC, Sub-GHz, BadUSB und Bluetooth in der isolierten Testumgebung; laufende Protokollierung der Beobachtungen und kurzes Zwischen-Feedback vor den Winterferien. \\
+\midrule
+\textbf{Januar 2027} & \textbf{Phase 4: Technischer Aufbau}\newline{\small\textcolor{accent}{M4: Demo-Tisch bereit}} & Aufbau und Absicherung der konkreten Unterrichts-Demonstrationen (harmloses BadUSB-Skript, IR-Signalkopie, NFC-Auslesedemo), Erstellung der Backup-Aufnahmen sowie Sicherung aller Skripte in GitHub. \\
+\midrule
+\textbf{Februar 2027} & \textbf{Phase 5: Auswertung}\newline{\small\textcolor{accent}{M5: Raster abgeschlossen}} & Vergleichende Punkte-Auswertung aller fünf Technologien anhand des Bewertungsrasters; Erstellung der Abschlusspräsentation sowie vollständige redaktionelle Zusammenführung der Projektdokumentation. \\
+\midrule
+\textbf{März 2027} & \textbf{Phase 6: Fertigstellung}\newline{\small\textcolor{accent}{M6: Generalprobe \& Abgabe}} & Gegenseitiger Review-Check von Dokumentation und Code, Generalprobe der Live-Vorführung am Demo-Tisch inklusive Zeitmessung, fristgerechte Abgabe der Unterlagen und Abschlusspräsentation im Unterricht. \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\end{document}
